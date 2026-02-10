@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-//public delegate void Callback(object[] args);
+//public delegate void Callback(object[] args); // Convert to Action<object[]>
 
 public class LocalMessenger {
     private Dictionary<string, Action> Listeners = new Dictionary<string, Action>();

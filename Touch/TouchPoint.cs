@@ -58,13 +58,13 @@ public class TouchPoint {
     }
 
     #region TouchingUI
-    private bool AlreadyTouchingUICalcualted = false;
-    private bool IsTouchingUICalcualted = false;
+    private bool AlreadyTouchingUICalculated = false;
+    private bool IsTouchingUICalculated = false;
 
     // Borrowed http://answers.unity.com/answers/1133912/view.html with some changes.
     private bool IsTouchingUICalculate() {
-        if (AlreadyTouchingUICalcualted) {
-            return IsTouchingUICalcualted;
+        if (AlreadyTouchingUICalculated) {
+            return IsTouchingUICalculated;
         }
 
         if (EventSystem.current == null) {
@@ -77,10 +77,10 @@ public class TouchPoint {
 
         var results = new List<RaycastResult>();
         EventSystem.current.RaycastAll(eventDataCurrentPosition, results);
-        IsTouchingUICalcualted = results.IsNotEmpty();
-        AlreadyTouchingUICalcualted = true;
+        IsTouchingUICalculated = results.IsNotEmpty();
+        AlreadyTouchingUICalculated = true;
 
-        return IsTouchingUICalcualted;
+        return IsTouchingUICalculated;
     }
     #endregion
 
