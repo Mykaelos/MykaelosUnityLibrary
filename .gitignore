@@ -40,4 +40,4 @@ ehthumbs.db
 # ======= #
 # Special #
 # ======= #
-/**/*.meta
+# /**/*.meta # Unignoring .meta files so that MUL components will have .metas that link to gameobjects.
