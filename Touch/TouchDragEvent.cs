@@ -20,4 +20,27 @@ public class TouchDragEvent {
     public TouchPoint GetPrimaryTouch(Dictionary<int, TouchPoint> Touches) {
         return Touches.Get(DraggingTouchIds[0]);
     }
+
+    public Vector2 GetCenterScreenPoint(Dictionary<int, TouchPoint> touches) {
+        var total = Vector2.zero;
+        foreach (var draggingTouchId in DraggingTouchIds) {
+            total += touches.Get(draggingTouchId).ScreenPosition;
+        }
+        return total / DraggingTouchIds.Count;
+    }
+
+    // One finished touch ends the whole drag. Otherwise, any moving touch moves it.
+    public TouchPhase GetPhase(Dictionary<int, TouchPoint> touches) {
+        var phase = TouchPhase.Stationary;
+        foreach (var draggingTouchId in DraggingTouchIds) {
+            var touch = touches.Get(draggingTouchId);
+            if (touch.Phase == TouchPhase.Ended || touch.Phase == TouchPhase.Canceled) {
+                return TouchPhase.Ended;
+            }
+            if (touch.Phase == TouchPhase.Moved) {
+                phase = TouchPhase.Moved;
+            }
+        }
+        return phase;
+    }
 }

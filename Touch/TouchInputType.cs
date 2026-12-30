@@ -10,7 +10,7 @@ public abstract class TouchInputType {
 
     public void UpdateTouchInTouchLists(Dictionary<int, TouchPoint> touches, Dictionary<int, TouchPoint> lastTouches, int id, Vector2 worldPosition, Vector2 screenPosition, TouchPhase phase) {
         var touchPoint = lastTouches.Get(id);
-        if (touchPoint == null) {
+        if (touchPoint == null || phase == TouchPhase.Began) { // Began is always a new touch, even if the last one with this ID ended a frame ago.
             touchPoint = new TouchPoint {
                 ID = id,
                 TouchStartTime = Time.time,
@@ -31,6 +31,6 @@ public abstract class TouchInputType {
 
         touchPoint.Phase = phase;
 
-        touches.Add(id, touchPoint);
+        touches[id] = touchPoint;
     }
 }
