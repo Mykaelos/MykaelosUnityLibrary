@@ -64,7 +64,7 @@ public class PopupController : MonoBehaviour {
         if (transform.localPosition.y < ParentBottom + Height / 2f) {
             float newY = Mathf.Min(transform.localPosition.y + PushSpeed, ParentBottom + Height / 2f);
             transform.localPosition = new Vector3(transform.localPosition.x, newY, transform.localPosition.z);
-            GetComponent<Rigidbody2D>().velocity = Vector2.zero;
+            GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             //if (transform.localPosition.y >= ParentBottom + Height / 2f) {//popup is on screen
             //    LifeStarted = Time.time;
             //}

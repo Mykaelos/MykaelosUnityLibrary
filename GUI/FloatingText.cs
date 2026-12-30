@@ -33,7 +33,7 @@ public class FloatingText : MonoBehaviour {
         Text.text = text;
         Text.color = color;
         Duration = duration;
-        Rigidbody.velocity = velocity;
+        Rigidbody.linearVelocity = velocity;
 
         StartCoroutine(Fade());
     }
