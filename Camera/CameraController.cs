@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
-using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using TouchPhase = UnityEngine.TouchPhase;
 
 // Currently only works with 2D X,Y space. UpdateCameraMovementFromDrag is broken for 3D.
 public class CameraController : MonoBehaviour {
@@ -37,8 +38,8 @@ public class CameraController : MonoBehaviour {
     }
 
     void UpdateCameraMovement() {
-        float xMove = Mathf.Clamp(Input.GetAxis("Horizontal"), -1, 1);
-        float yMove = Mathf.Clamp(Input.GetAxis("Vertical"), -1, 1);
+        float xMove = GetKeyAxis(Key.A, Key.LeftArrow, Key.D, Key.RightArrow);
+        float yMove = GetKeyAxis(Key.S, Key.DownArrow, Key.W, Key.UpArrow);
         if (xMove == 0 && yMove == 0) {
             return;
         }
@@ -65,8 +66,24 @@ public class CameraController : MonoBehaviour {
         }
     }
 
+    private float GetKeyAxis(Key negative, Key negativeAlternate, Key positive, Key positiveAlternate) {
+        var keyboard = Keyboard.current;
+        if (keyboard == null) {
+            return 0;
+        }
+
+        float axis = 0;
+        if (keyboard[negative].isPressed || keyboard[negativeAlternate].isPressed) {
+            axis -= 1;
+        }
+        if (keyboard[positive].isPressed || keyboard[positiveAlternate].isPressed) {
+            axis += 1;
+        }
+        return axis;
+    }
+
     void UpdateZoom() {
-        float wheel = Input.GetAxis("Mouse ScrollWheel");
+        float wheel = Mouse.current != null ? Mathf.Clamp(Mouse.current.scroll.ReadValue().y, -1, 1) * 0.1f : 0;
         if (wheel != 0) {
             float newSize = Camera.orthographicSize + wheel * ZoomSpeed;
             UpdateCameraZoom(newSize);
